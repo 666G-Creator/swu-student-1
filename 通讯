@@ -1,0 +1,261 @@
+#include<iostream>
+#include<string>
+#define max 1000
+using namespace std;
+//菜单功能
+
+struct person
+{
+	string m_name;
+	int m_sex;
+	int m_age;
+	string m_phone;
+	string m_adress;
+};
+struct addressbook
+{
+	struct person array[max];
+	int m_size=0;
+};
+void showmenu()
+{
+	    cout << "1.添加联系人" << endl;
+		cout << "2.显示联系人" << endl;
+		cout << "3.删除联系人" << endl;
+		cout << "4.查找联系人" << endl;
+		cout << "5.修改联系人" << endl;
+		cout << "6,清空联系人" << endl;
+		cout << "0.退出" << endl;
+}
+void addperson(addressbook* abs)//添加联系人
+{
+	if (abs->m_size == max)
+	{
+		cout << "通讯录已满" << endl;
+	}else
+	{
+		string name;//name
+		cout << "name" << endl;
+		cin >> name;
+		abs->array[abs->m_size].m_name = name;
+
+		cout << "sex" << endl;//sex
+		cout << "1--man";
+		cout << "2--woman";
+		int sex = 0;
+		while (true)
+		{
+			cin >> sex;
+			if (sex == 1 || sex == 2)
+			{
+				abs->array[abs->m_size].m_sex = sex;
+				break;
+			}
+			else {
+				cout << "false";
+			}
+		}
+		//age
+		int age = 0;
+		cout << "age";
+		cin >> age;
+		abs->array[abs->m_size].m_age = age;
+		string address;
+		cout << "住址" << endl;
+		cin >> address;
+		abs->array[abs->m_size].m_adress = address;
+		string phone;
+		cout << "phone";
+		cin >> phone;
+		abs->array[abs->m_size].m_phone = phone;
+		abs->m_size++;
+			cout << "添加成功";
+			system("pause");
+			system("cls");
+	}
+}
+void showperson(addressbook* abs)
+{
+	if (abs->m_size == 0) {
+		cout << "记录为空";
+	}
+	else
+	{
+		for (int i = 0; i < abs->m_size; i++)
+		{
+			cout << "name" << abs->array[i].m_name;
+			cout << "sex" << abs->array[i].m_sex;
+			cout << "age" << abs->array[i].m_age;
+			cout << "phone" << abs->array[i].m_phone;
+			cout << "address" << abs->array[i].m_adress<<endl;
+		}
+	}
+	system("pause");
+	system("cls");
+}
+int isexit(addressbook* abs, string name)//这里的abs是指针而不是结构体abs
+{
+	for (int i = 0; i < abs->m_size; i++)
+	{
+		if (abs->array[i].m_name == name) {
+			return i;//返回下标
+		}
+	}
+	return -1;
+}
+void deleteperson(addressbook* abs)
+{
+	cout << "请输入删除的联系人" << endl;
+	string name;
+	cin >> name;
+	int ret = isexit(abs, name);
+	if (ret != -1) {
+		for (int i = ret; i < abs->m_size; i++) {
+			abs->array[i] = abs->array[i + 1];
+		}
+		abs->m_size--;
+		cout << "删除成功" << endl;
+	}
+	else {
+		cout << "查无此人" << endl;
+	}
+	system( "pause");
+	system("cls");
+}
+void findperson(addressbook* abs)
+{
+	cout << "输入要查找的联系人";
+		string name;
+	cin >> name;
+	int ret = isexit(abs, name);
+	if (ret != -1) {
+		cout << "name" << abs->array[ret].m_name;
+		cout << "其余省略";
+	}
+	else {
+		cout << "查无此人";
+
+	}
+	system("pause");
+	system("cls");
+}
+//修改联系人
+void modifyperson(addressbook* abs)
+{
+	cout << "修改的联系人" << endl;
+	string name;
+	cin >> name;
+	int ret = isexit(abs, name);
+	if (ret != -1)
+	{
+		cout << "find it" << endl;
+		string name;
+		cout << "who" << endl;
+		cin >> name;
+		abs->array[ret].m_name = name;
+		cout << "sex" << endl;
+		int sex = 0;
+		cin >> sex;
+		while (true)
+			{
+			
+		if (sex == 1 || sex == 2)
+		{
+			abs->array[ret].m_sex = sex;
+			break;
+		}
+		else {
+			cout << "wrong";
+		}
+		}
+		cout << "age";
+		int age = 0;
+		cin >> age;
+		abs->array[ret].m_age = age;
+		cout << "懒得写后面的了";
+
+
+
+
+
+
+
+
+	}
+	else {
+		cout << "not find" << endl;
+	}
+
+
+
+
+
+
+}
+void clearperson(addressbook* abs)
+{
+	abs->m_size = 0;
+	cout << "已清空";
+	system("pause");
+	system("cls");
+}
+
+int main()//zhu han shu
+{
+	addressbook abs;//********************************************************************************
+		int select = 0;
+	while (true) 
+	{
+		showmenu();
+		//退出功能
+		cin >> select;
+
+
+
+		switch(select)
+	{
+		case 1:
+			addperson(&abs);
+			break;//添加联系人
+		case 2:
+			showperson(&abs);//显示联系人
+			break; 
+		case 3:
+		{
+			cout << "删除的name" << endl;
+			string name;
+			cin >> name;
+			if (isexit(&abs,name)==-1){
+				cout << "查无此人" << endl;
+			}else {
+				cout << "find it" << endl;
+			}
+		
+		}
+		deleteperson(&abs);
+			break;
+		case 4:
+			findperson(&abs);
+			break;
+		case 5:
+			modifyperson(&abs);
+			break;
+		case 6:
+			clearperson(&abs);
+			break;
+		case 0:
+			cout << "欢迎下次使用" << endl;
+			system("pause");
+			return 0;
+			break;
+		default:
+			break;
+	}
+
+
+
+
+	}
+	system("pause");
+	return 0;
+  }
